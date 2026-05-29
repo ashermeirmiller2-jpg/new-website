@@ -20,10 +20,11 @@ export default function FloatingCartPill() {
           whileTap={{ scale: 0.97 }}
           onClick={() => setOpen(true)}
           data-testid="floating-cart-pill"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] inline-flex items-center gap-3 rounded-full bg-charcoal text-ivory pl-4 pr-2 py-2 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.4)]"
+          className="fixed left-1/2 -translate-x-1/2 z-[60] inline-flex items-center gap-3 rounded-full bg-charcoal text-ivory pl-4 pr-2 py-2 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.4)] max-w-[calc(100vw-2rem)]"
           style={{
+            bottom: "calc(1.5rem + env(safe-area-inset-bottom))",
             background:
-              "linear-gradient(135deg, hsl(var(--charcoal)) 0%, hsl(var(--charcoal)) 60%, hsl(var(--munchy-red)) 130%)",
+              "linear-gradient(135deg, hsl(var(--charcoal)) 0%, hsl(var(--charcoal)) 55%, hsl(var(--munchy-red)) 130%)",
           }}
         >
           <ShoppingBag size={16} strokeWidth={1.75} />

@@ -13,8 +13,16 @@ import CheckoutForm from "@/components/CheckoutForm";
 import FlyToCart from "@/components/FlyToCart";
 import FloatingCartPill from "@/components/FloatingCartPill";
 
+import { Toaster } from "sonner";
+import { AnimatePresence } from "framer-motion";
+
 export default function Home() {
   const [activeItem, setActiveItem] = useState(null);
+
+  const handleItemClick = useCallback((item) => {
+    console.log("Setting active item:", item?.name);
+    setActiveItem(item);
+  }, []);
 
   const scrollToMenu = useCallback(() => {
     const el = document.getElementById("menu");
@@ -25,14 +33,27 @@ export default function Home() {
     <main className="relative min-h-screen bg-ivory text-charcoal" data-testid="home-page">
       <GlassNav />
       <HeroPinned />
-      <MenuBento onItemClick={(it) => setActiveItem(it)} />
-      <FeaturedRail onItemClick={(it) => setActiveItem(it)} />
-      <StorySection />
-      <VisitSection />
+      <div className="relative z-10">
+        <MenuBento onItemClick={handleItemClick} />
+        <FeaturedRail onItemClick={handleItemClick} />
+        <StorySection />
+        <VisitSection />
+      </div>
       <BurgerScrollScene onOrderClick={scrollToMenu} />
       <Footer />
 
-      {activeItem && <ItemModal item={activeItem} onClose={() => setActiveItem(null)} />}
+      <AnimatePresence>
+        {activeItem && (
+          <ItemModal
+            key="item-modal"
+            item={activeItem}
+            onClose={() => {
+              console.log("Closing modal");
+              setActiveItem(null);
+            }}
+          />
+        )}
+      </AnimatePresence>
       <CartSheet />
       <CheckoutForm />
       <FlyToCart />

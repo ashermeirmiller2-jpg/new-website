@@ -59,7 +59,7 @@ export default function VisitSection() {
             transition={{ duration: 0.9, delay: 0.2 }}
             className="md:col-span-5 space-y-6"
           >
-            <div className="rounded-[28px] bg-bone p-7 md:p-8">
+            <div className="rounded-[28px] glass-panel p-7 md:p-8">
               <div className="flex items-start gap-4">
                 <span className="mt-1 inline-flex w-10 h-10 rounded-full bg-charcoal text-ivory items-center justify-center flex-shrink-0">
                   <MapPin size={16} strokeWidth={1.75} />
@@ -75,7 +75,7 @@ export default function VisitSection() {
               </div>
             </div>
 
-            <div className="rounded-[28px] bg-bone p-7 md:p-8">
+            <div className="rounded-[28px] glass-panel p-7 md:p-8">
               <div className="flex items-start gap-4">
                 <span className="mt-1 inline-flex w-10 h-10 rounded-full bg-charcoal text-ivory items-center justify-center flex-shrink-0">
                   <Phone size={16} strokeWidth={1.75} />
@@ -95,7 +95,7 @@ export default function VisitSection() {
               </div>
             </div>
 
-            <div className="rounded-[28px] bg-bone p-7 md:p-8">
+            <div className="rounded-[28px] glass-panel p-7 md:p-8">
               <div className="flex items-start gap-4">
                 <span className="mt-1 inline-flex w-10 h-10 rounded-full bg-charcoal text-ivory items-center justify-center flex-shrink-0">
                   <Clock size={16} strokeWidth={1.75} />

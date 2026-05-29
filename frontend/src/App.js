@@ -3,11 +3,14 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { CartProvider } from "@/context/CartContext";
 import Home from "@/pages/Home";
 import Admin from "@/pages/Admin";
+import GlassFilter from "@/components/GlassFilter";
 import { Toaster } from "sonner";
 
 function App() {
   return (
     <div className="App">
+      <GlassFilter />
+      <div className="grain-overlay" aria-hidden="true" />
       <CartProvider>
         <BrowserRouter>
           <Routes>

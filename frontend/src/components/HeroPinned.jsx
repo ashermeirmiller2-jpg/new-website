@@ -113,13 +113,15 @@ export default function HeroPinned() {
             </motion.div>
           </motion.div>
 
-          {/* RIGHT — single hero food shot */}
+          {/* RIGHT — single hero food shot.
+              Mobile: absolute full-bleed background behind text (with gradient so text is readable).
+              Desktop: right grid column. */}
           <motion.div
             initial={{ opacity: 0, scale: 1.04 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
             style={{ scale: imgScale }}
-            className="md:col-span-5 relative h-[55vh] md:h-screen overflow-hidden"
+            className="absolute inset-0 md:inset-auto md:static md:col-span-5 md:h-screen overflow-hidden"
           >
             <img
               src={HERO_FOOD}
@@ -127,7 +129,9 @@ export default function HeroPinned() {
               className="absolute inset-0 w-full h-full object-cover"
               draggable="false"
             />
-            {/* Soft fade into the page on left edge */}
+            {/* Mobile: gradient from left so text is readable */}
+            <div className="absolute inset-0 bg-gradient-to-r from-ivory via-ivory/80 to-ivory/20 md:hidden pointer-events-none" />
+            {/* Desktop: soft fade into the page on left edge */}
             <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-ivory to-transparent pointer-events-none hidden md:block" />
             {/* Editorial caption bottom-right */}
             <div className="absolute bottom-6 right-6 chip-dark rounded-full px-4 py-1.5 text-[10.5px] uppercase tracking-[0.28em] font-body">
@@ -141,7 +145,7 @@ export default function HeroPinned() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.6 }}
-          className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none"
+          className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2 pointer-events-none"
         >
           <span className="text-charcoal/45 text-[9.5px] uppercase tracking-[0.4em] font-body">
             Scroll

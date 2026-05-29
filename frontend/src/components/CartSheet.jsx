@@ -34,7 +34,7 @@ export default function CartSheet() {
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
             transition={{ type: "spring", stiffness: 320, damping: 36 }}
-            className="fixed bottom-0 left-0 right-0 z-[71] bg-ivory rounded-t-[28px] shadow-2xl max-h-[92vh] flex flex-col"
+            className="fixed bottom-0 left-0 right-0 z-[71] glass-panel rounded-t-[28px] shadow-2xl max-h-[92vh] flex flex-col"
             data-testid="cart-sheet"
             role="dialog"
             aria-modal="true"
@@ -57,7 +57,7 @@ export default function CartSheet() {
               <button
                 onClick={() => setOpen(false)}
                 data-testid="cart-close-btn"
-                className="w-10 h-10 rounded-full bg-bone flex items-center justify-center hover:bg-charcoal hover:text-ivory transition-colors"
+                className="w-10 h-10 rounded-full glass-tile flex items-center justify-center hover:bg-charcoal hover:text-ivory transition-colors"
                 aria-label="Close cart"
               >
                 <X size={18} strokeWidth={1.75} />
@@ -111,7 +111,7 @@ export default function CartSheet() {
                           <p className="mt-1 text-xs text-charcoal/55 italic font-body">"{line.instructions}"</p>
                         )}
                         <div className="mt-3 flex items-center justify-between">
-                          <div className="flex items-center gap-1 rounded-full bg-bone px-1 py-1">
+                          <div className="flex items-center gap-1 rounded-full glass-tile px-1 py-1">
                             <button
                               onClick={() => updateQuantity(line.lineId, line.quantity - 1)}
                               data-testid={`cart-qty-minus-${line.id}`}
@@ -148,7 +148,7 @@ export default function CartSheet() {
 
             {/* Footer totals */}
             {items.length > 0 && (
-              <div className="flex-shrink-0 border-t border-charcoal/8 p-6 md:p-8 bg-ivory/95">
+              <div className="flex-shrink-0 border-t border-charcoal/8 p-6 md:p-8 bg-ivory/55 backdrop-blur-xl">
                 <dl className="space-y-1.5 text-sm font-body mb-5">
                   <Row k="Subtotal" v={totals.subtotal} />
                   <Row k="Tax (8.875%)" v={totals.tax} muted />

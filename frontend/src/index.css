@@ -12,7 +12,7 @@
     --card-foreground: 0 0% 7%;
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 7%;
-    --primary: 355 78% 48%;
+    --primary: 24 94% 53%;
     --primary-foreground: 0 0% 100%;
     --secondary: 35 29% 88%;
     --secondary-foreground: 0 0% 7%;
@@ -24,19 +24,19 @@
     --destructive-foreground: 0 0% 98%;
     --border: 35 20% 83%;
     --input: 35 20% 83%;
-    --ring: 355 78% 48%;
+    --ring: 24 94% 53%;
     --radius: 1rem;
     --ivory: 36 33% 93%;
     --bone: 38 30% 96%;
     --charcoal: 0 0% 7%;
-    --munchy-red: 355 78% 48%;
+    --munchy-red: 24 94% 53%;
     --gold: 38 60% 56%;
     --sun: 47 95% 56%;
     --tomato: 12 78% 52%;
     --sage: 88 22% 52%;
     --plum: 282 32% 42%;
     --terracotta: 14 65% 58%;
-    --teal: 178 45% 38%;
+    --teal: 168 76% 42%;
   }
 }
 
@@ -62,25 +62,69 @@
   .font-body { font-family: 'Geist', sans-serif; }
   .font-mono-spaced { font-feature-settings: "tnum"; }
 
-  /* Apple-style glass: pure blur + soft shadow. NO edge/border stroke. */
+  /* Apple-style glass: clearer, more see-through. NO edge/border stroke. */
   .glass {
     position: relative;
-    background: rgba(255, 255, 255, 0.4);
-    backdrop-filter: blur(24px) saturate(180%);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
-    box-shadow: 0 18px 40px -24px rgba(20, 10, 6, 0.22);
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(18px) saturate(190%);
+    -webkit-backdrop-filter: blur(18px) saturate(190%);
+    box-shadow: 0 18px 40px -24px rgba(20, 10, 6, 0.18);
   }
   .glass-strong {
     position: relative;
-    background: rgba(255, 255, 255, 0.32);
-    backdrop-filter: blur(32px) saturate(190%);
-    -webkit-backdrop-filter: blur(32px) saturate(190%);
-    box-shadow: 0 25px 60px -30px rgba(20, 10, 6, 0.3);
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(26px) saturate(200%);
+    -webkit-backdrop-filter: blur(26px) saturate(200%);
+    box-shadow: 0 25px 60px -30px rgba(20, 10, 6, 0.26);
   }
   .glass-dark {
-    background: rgba(14, 10, 9, 0.5);
-    backdrop-filter: blur(22px) saturate(160%);
-    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    background: rgba(14, 10, 9, 0.38);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+  }
+  /* Frosted panel: readable translucent ivory for sheets & floating cards.
+     High enough opacity to keep text crisp, strong blur for the glass read. */
+  .glass-panel {
+    background: rgba(243, 238, 231, 0.78);
+    backdrop-filter: blur(30px) saturate(185%);
+    -webkit-backdrop-filter: blur(30px) saturate(185%);
+    box-shadow:
+      inset 1px 1px 1px -0.5px rgba(255, 255, 255, 0.75),
+      inset -1px -1px 1px -0.5px rgba(255, 255, 255, 0.5),
+      0 24px 60px -28px rgba(20, 10, 6, 0.32);
+  }
+  /* Inner frosted tile: nested pills, summary boxes, icon buttons inside panels */
+  .glass-tile {
+    background: rgba(255, 255, 255, 0.42);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+  }
+
+  /* Liquid glass: refractive distortion via SVG #container-glass filter (Chromium),
+     blur fallback elsewhere, plus layered rim highlights for a glassy edge. */
+  .liquid-glass {
+    position: relative;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px) saturate(180%) url("#container-glass");
+    -webkit-backdrop-filter: blur(8px) saturate(180%);
+    box-shadow:
+      0 0 6px rgba(0, 0, 0, 0.03),
+      0 2px 6px rgba(0, 0, 0, 0.08),
+      inset 3px 3px 0.5px -3px rgba(255, 255, 255, 0.9),
+      inset -3px -3px 0.5px -3px rgba(255, 255, 255, 0.85),
+      inset 1px 1px 1px -0.5px rgba(255, 255, 255, 0.6),
+      inset -1px -1px 1px -0.5px rgba(255, 255, 255, 0.6),
+      inset 0 0 6px 6px rgba(255, 255, 255, 0.12),
+      inset 0 0 2px 2px rgba(255, 255, 255, 0.06),
+      0 18px 40px -24px rgba(20, 10, 6, 0.22);
+  }
+  /* Browsers without SVG-in-backdrop support keep a slightly stronger blur */
+  @supports not (backdrop-filter: url("#container-glass")) {
+    .liquid-glass {
+      backdrop-filter: blur(18px) saturate(190%);
+      -webkit-backdrop-filter: blur(18px) saturate(190%);
+    }
   }
   /* Pill chips that sit on photographs - solid dark, no edge line */
   .chip-dark {
@@ -94,6 +138,17 @@
     content: '';
     position: absolute; inset: 0; pointer-events: none; opacity: 0.05; mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence baseFrequency='0.85' numOctaves='2' seed='3'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  /* Full-viewport film-grain texture — very subtle, no color tinting */
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    opacity: 0.045;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch' seed='7'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");
+    background-size: 220px 220px;
   }
   .text-balance { text-wrap: balance; }
   .text-pretty { text-wrap: pretty; }

@@ -32,12 +32,19 @@ export default function ItemCard({ item, onClick, variant = "default" }) {
     variant === "tall" ? "aspect-[3/4]" : variant === "wide" ? "aspect-[4/3]" : "aspect-square";
 
   return (
-    <div className="card-3d-wrap w-full">
-      <button
-        type="button"
+    <div className="card-3d-wrap w-full relative z-10">
+      <div
+        role="button"
+        tabIndex={0}
         onClick={onClick}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onClick();
+          }
+        }}
         data-testid={`item-card-${item.id}`}
-        className="card-3d group relative w-full text-left overflow-hidden rounded-[24px] bg-bone"
+        className="card-3d group relative w-full text-left overflow-hidden rounded-[24px] bg-bone cursor-pointer"
         style={{
           boxShadow:
             "0 1px 2px rgba(20,10,6,0.04), 0 12px 28px -18px rgba(20,10,6,0.18)",
@@ -113,7 +120,7 @@ export default function ItemCard({ item, onClick, variant = "default" }) {
             </span>
           </div>
         </div>
-      </button>
+      </div>
     </div>
   );
 }

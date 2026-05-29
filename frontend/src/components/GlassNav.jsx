@@ -40,7 +40,7 @@ export default function GlassNav() {
         } px-5`}
       >
         <div
-          className={`glass rounded-full px-4 md:px-6 flex items-center justify-between transition-all duration-500 ${
+          className={`liquid-glass rounded-full px-4 md:px-6 flex items-center justify-between transition-all duration-500 ${
             scrolled ? "py-2" : "py-2.5"
           }`}
         >
@@ -63,13 +63,13 @@ export default function GlassNav() {
             </span>
           </button>
 
-          <nav className="hidden md:flex items-center gap-1 font-body">
+          <nav className="flex items-center gap-0 md:gap-1 font-body">
             {links.map((l) => (
               <button
                 key={l.id}
                 onClick={() => goTo(l.id)}
                 data-testid={`nav-${l.id}-btn`}
-                className="relative rounded-full px-3.5 py-1.5 text-[13px] tracking-[0.01em] text-charcoal/75 hover:text-charcoal transition-colors group"
+                className="relative rounded-full px-2.5 md:px-3.5 py-1.5 text-[12px] md:text-[13px] tracking-[0.01em] text-charcoal/75 hover:text-charcoal transition-colors group"
               >
                 <span className="relative z-10">{l.label}</span>
                 <span
@@ -78,11 +78,11 @@ export default function GlassNav() {
                 />
               </button>
             ))}
-            <span className="w-px h-4 bg-charcoal/15 mx-2" />
+            <span className="hidden md:block w-px h-4 bg-charcoal/15 mx-2" />
             <a
               href={`tel:${RESTAURANT.phone.replace(/\D/g, "")}`}
               data-testid="nav-phone-link"
-              className="link-underline text-charcoal/70 hover:text-charcoal font-mono-spaced text-[12.5px] tracking-[0.02em] px-2"
+              className="hidden md:block link-underline text-charcoal/70 hover:text-charcoal font-mono-spaced text-[12.5px] tracking-[0.02em] px-2"
             >
               {RESTAURANT.phone}
             </a>

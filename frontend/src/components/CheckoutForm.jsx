@@ -106,7 +106,7 @@ export default function CheckoutForm() {
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
             transition={{ type: "spring", stiffness: 320, damping: 36 }}
-            className="fixed bottom-0 left-0 right-0 z-[91] bg-ivory rounded-t-[28px] shadow-2xl max-h-[94vh] flex flex-col"
+            className="fixed bottom-0 left-0 right-0 z-[91] glass-panel rounded-t-[28px] shadow-2xl max-h-[94vh] flex flex-col"
             data-testid="checkout-sheet"
             role="dialog"
             aria-modal="true"
@@ -126,7 +126,7 @@ export default function CheckoutForm() {
               <button
                 onClick={close}
                 data-testid="checkout-close-btn"
-                className="w-10 h-10 rounded-full bg-bone flex items-center justify-center hover:bg-charcoal hover:text-ivory transition-colors"
+                className="w-10 h-10 rounded-full glass-tile flex items-center justify-center hover:bg-charcoal hover:text-ivory transition-colors"
                 aria-label="Close checkout"
               >
                 <X size={18} strokeWidth={1.75} />
@@ -174,7 +174,7 @@ export default function CheckoutForm() {
                           className={`rounded-full px-5 py-2.5 text-sm font-body transition-all border ${
                             form.pickup_time === o.v
                               ? "bg-charcoal text-ivory border-charcoal"
-                              : "bg-bone text-charcoal/80 border-charcoal/10 hover:border-charcoal/30"
+                              : "glass-tile text-charcoal/80 border-charcoal/10 hover:border-charcoal/30"
                           }`}
                         >
                           {o.l}
@@ -227,7 +227,7 @@ export default function CheckoutForm() {
                     </div>
                   </div>
 
-                  <div className="rounded-2xl bg-bone p-5 text-sm space-y-1.5 font-body">
+                  <div className="rounded-2xl glass-tile p-5 text-sm space-y-1.5 font-body">
                     <Row k="Subtotal" v={totals.subtotal} />
                     <Row k="Tax (8.875%)" v={totals.tax} muted />
                     <Row k="Card surcharge (3%)" v={totals.surcharge} muted />
@@ -271,7 +271,7 @@ export default function CheckoutForm() {
                     <span className="font-mono-spaced">{order.id.slice(0, 8).toUpperCase()}</span>
                   </p>
 
-                  <div className="mt-10 rounded-2xl bg-bone p-6 text-left text-sm space-y-2 font-body">
+                  <div className="mt-10 rounded-2xl glass-tile p-6 text-left text-sm space-y-2 font-body">
                     <Row k="Pickup" v={order.pickup_time === "asap" ? "ASAP (10-15 min)" : order.pickup_time} raw />
                     <Row k="Phone" v={order.customer_phone} raw />
                     <Row k="Items" v={order.items.reduce((s, i) => s + i.quantity, 0)} raw />
@@ -293,7 +293,7 @@ export default function CheckoutForm() {
                   <button
                     onClick={close}
                     data-testid="checkout-success-close-btn"
-                    className="mt-4 inline-flex items-center gap-2 rounded-full bg-bone text-charcoal px-7 py-3.5 font-body text-sm font-medium hover:bg-charcoal/10"
+                    className="mt-4 inline-flex items-center gap-2 rounded-full glass-tile text-charcoal px-7 py-3.5 font-body text-sm font-medium hover:bg-charcoal/10"
                   >
                     Done
                   </button>
@@ -319,7 +319,7 @@ function Input({ label, value, onChange, type = "text", textarea = false, testid
           value={value}
           onChange={(e) => onChange(e.target.value)}
           data-testid={testid}
-          className="w-full bg-bone border border-charcoal/10 rounded-2xl px-4 py-3 text-sm font-body outline-none focus:border-charcoal/40 transition-colors resize-none"
+          className="w-full glass-tile border border-charcoal/10 rounded-2xl px-4 py-3 text-sm font-body outline-none focus:border-charcoal/40 transition-colors resize-none"
         />
       ) : (
         <input
@@ -327,7 +327,7 @@ function Input({ label, value, onChange, type = "text", textarea = false, testid
           value={value}
           onChange={(e) => onChange(e.target.value)}
           data-testid={testid}
-          className="w-full bg-bone border border-charcoal/10 rounded-full px-5 py-3 text-sm font-body outline-none focus:border-charcoal/40 transition-colors"
+          className="w-full glass-tile border border-charcoal/10 rounded-full px-5 py-3 text-sm font-body outline-none focus:border-charcoal/40 transition-colors"
         />
       )}
     </label>
@@ -341,7 +341,7 @@ function RadioCard({ active, onClick, title, desc, testid }) {
       onClick={onClick}
       data-testid={testid}
       className={`w-full text-left rounded-2xl border p-5 transition-all ${
-        active ? "bg-charcoal text-ivory border-charcoal" : "bg-bone border-charcoal/10 hover:border-charcoal/30"
+        active ? "bg-charcoal text-ivory border-charcoal" : "glass-tile border-charcoal/10 hover:border-charcoal/30"
       }`}
     >
       <div className="flex items-start gap-4">

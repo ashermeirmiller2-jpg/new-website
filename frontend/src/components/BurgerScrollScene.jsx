@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 
 // Apple iPhone product-page style scroll scene.
@@ -19,17 +19,17 @@ const CHAPTERS = [
 // Four background color layers - we cross-fade them via opacity (numeric)
 // instead of interpolating color strings (which has Web Animations API issues).
 const BG_LAYERS = [
-  { color: "#0e0a09", peak: 0.0 },
-  { color: "#3a1a14", peak: 0.33 },
-  { color: "#5b2014", peak: 0.66 },
-  { color: "#1e1310", peak: 1.0 },
+  { color: "#0e0a06", peak: 0.0 },
+  { color: "#2e1500", peak: 0.33 },
+  { color: "#4a2000", peak: 0.66 },
+  { color: "#1a1008", peak: 1.0 },
 ];
 
 const HALO_LAYERS = [
   { color: "rgba(248,196,46,0.55)", peak: 0.0 },
-  { color: "rgba(217,70,42,0.55)", peak: 0.33 },
+  { color: "rgba(248,113,22,0.60)", peak: 0.33 },
   { color: "rgba(248,196,46,0.45)", peak: 0.66 },
-  { color: "rgba(217,117,82,0.4)", peak: 1.0 },
+  { color: "rgba(251,146,60,0.45)", peak: 1.0 },
 ];
 
 export default function BurgerScrollScene({ onOrderClick }) {
@@ -39,16 +39,24 @@ export default function BurgerScrollScene({ onOrderClick }) {
     offset: ["start start", "end end"],
   });
 
+  // Spring-smoothed progress: damps scroll jitter so every derived transform
+  // (burger spin/scale, halo, captions, dots) eases instead of snapping.
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 90,
+    damping: 30,
+    restDelta: 0.0005,
+  });
+
   // Continuous burger transforms (numeric, safe)
-  const rotate = useTransform(scrollYProgress, [0, 1], [-30, 380]);
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.7, 1.35, 1.05]);
-  const y = useTransform(scrollYProgress, [0, 0.5, 1], [40, -10, 30]);
-  const haloScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.5, 1.6, 1.1]);
-  const haloOpacityBase = useTransform(scrollYProgress, [0, 0.4, 0.8, 1], [0, 0.8, 0.6, 0.2]);
+  const rotate = useTransform(progress, [0, 1], [-30, 380]);
+  const scale = useTransform(progress, [0, 0.5, 1], [0.7, 1.35, 1.05]);
+  const y = useTransform(progress, [0, 0.5, 1], [40, -10, 30]);
+  const haloScale = useTransform(progress, [0, 0.5, 1], [0.5, 1.6, 1.1]);
+  const haloOpacityBase = useTransform(progress, [0, 0.4, 0.8, 1], [0, 0.8, 0.6, 0.2]);
 
   // Final CTA appears in last chapter
-  const ctaOpacity = useTransform(scrollYProgress, [0.85, 0.97], [0, 1]);
-  const ctaY = useTransform(scrollYProgress, [0.85, 0.97], [30, 0]);
+  const ctaOpacity = useTransform(progress, [0.85, 0.97], [0, 1]);
+  const ctaY = useTransform(progress, [0.85, 0.97], [30, 0]);
 
   return (
     <section
@@ -60,7 +68,7 @@ export default function BurgerScrollScene({ onOrderClick }) {
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#0e0a09]">
         {/* Stacked background color layers cross-fading via opacity */}
         {BG_LAYERS.map((layer, i) => (
-          <BgLayer key={i} layer={layer} progress={scrollYProgress} />
+          <BgLayer key={i} layer={layer} progress={progress} />
         ))}
 
         {/* Grain */}
@@ -80,7 +88,7 @@ export default function BurgerScrollScene({ onOrderClick }) {
           aria-hidden="true"
         >
           {HALO_LAYERS.map((layer, i) => (
-            <HaloLayer key={i} layer={layer} progress={scrollYProgress} />
+            <HaloLayer key={i} layer={layer} progress={progress} />
           ))}
         </motion.div>
 
@@ -116,7 +124,7 @@ export default function BurgerScrollScene({ onOrderClick }) {
 
         {/* Captions */}
         {CHAPTERS.map((c, i) => (
-          <Chapter key={i} chapter={c} progress={scrollYProgress} index={i} />
+          <Chapter key={i} chapter={c} progress={progress} index={i} />
         ))}
 
         {/* Final CTA */}
@@ -137,7 +145,7 @@ export default function BurgerScrollScene({ onOrderClick }) {
         {/* Scroll progress dots */}
         <div className="absolute right-6 md:right-10 top-1/2 -translate-y-1/2 flex flex-col gap-3 z-20">
           {CHAPTERS.map((c, i) => (
-            <ProgressDot key={i} chapter={c} progress={scrollYProgress} index={i} />
+            <ProgressDot key={i} chapter={c} progress={progress} index={i} />
           ))}
         </div>
       </div>
@@ -201,7 +209,7 @@ function Chapter({ chapter, progress, index }) {
         <p className="text-ivory/45 text-[10px] uppercase tracking-[0.4em] mb-3 font-body font-mono-spaced">
           0{index + 1} &mdash; chapter
         </p>
-        <h3 className="font-display text-ivory text-[clamp(48px,8vw,124px)] tracking-[-0.02em] leading-[0.92] text-balance">
+        <h3 className="font-display text-ivory text-[clamp(34px,8vw,124px)] tracking-[-0.02em] leading-[0.92] text-balance">
           {words.map((w, i) => (
             <span key={i} className={i === words.length - 1 ? "italic font-light" : ""}>
               {w}

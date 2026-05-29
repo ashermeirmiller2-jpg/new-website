@@ -10,15 +10,6 @@ export default function ItemModal({ item, onClose }) {
   const [quantity, setQuantity] = useState(1);
   const [selections, setSelections] = useState({});
   const [instructions, setInstructions] = useState("");
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const m = () => setIsMobile(window.innerWidth < 768);
-    m();
-    window.addEventListener("resize", m);
-    return () => window.removeEventListener("resize", m);
-  }, []);
 
   useEffect(() => {
     if (!item) return;
@@ -31,10 +22,24 @@ export default function ItemModal({ item, onClose }) {
     };
   }, [item]);
 
-  const optionGroups = useMemo(
-    () => (item?.options ? item.options.map((g) => ({ key: g, ...TOPPING_GROUPS[g] })) : []),
-    [item]
-  );
+  const optionGroups = useMemo(() => {
+    if (!item?.options || !Array.isArray(item.options)) return [];
+    
+    return item.options.map((gKey) => {
+      const group = TOPPING_GROUPS[gKey];
+      if (!group) {
+        console.warn(`Topping group "${gKey}" not found in TOPPING_GROUPS`);
+        return null;
+      }
+      return { 
+        key: gKey, 
+        name: group.name || gKey, 
+        options: Array.isArray(group.options) ? group.options : [],
+        type: group.type || 'multi',
+        max: group.max
+      };
+    }).filter(Boolean);
+  }, [item]);
 
   if (!item) return null;
 
@@ -82,28 +87,26 @@ export default function ItemModal({ item, onClose }) {
     />
   );
 
-  const isAside = !isMobile;
-
   return (
-    <AnimatePresence>
+    <>
       {Backdrop}
       <motion.div
         key="panel"
-        initial={isAside ? { x: "100%" } : { y: "100%" }}
-        animate={isAside ? { x: 0 } : { y: 0 }}
-        exit={isAside ? { x: "100%" } : { y: "100%" }}
+        initial={{ y: "100%" }}
+        animate={{ y: 0 }}
+        exit={{ y: "100%" }}
         transition={{ type: "spring", stiffness: 320, damping: 36 }}
-        className={`fixed z-[81] bg-ivory shadow-2xl flex flex-col ${
-          isAside
-            ? "top-0 right-0 h-full w-full max-w-[640px]"
-            : "bottom-0 left-0 right-0 max-h-[92vh] rounded-t-[28px]"
-        }`}
+        className="fixed z-[81] bottom-0 left-0 right-0 mx-auto w-full max-w-[640px] max-h-[92vh] rounded-t-[28px] glass-panel shadow-2xl flex flex-col"
         data-testid="item-modal"
         role="dialog"
         aria-modal="true"
       >
+        {/* Drag handle */}
+        <div className="flex-shrink-0 flex justify-center pt-3 pb-1 absolute top-0 left-0 right-0 z-10">
+          <span className="w-10 h-1 rounded-full bg-white/60" aria-hidden="true" />
+        </div>
         {/* Header image */}
-        <div className="relative aspect-[16/10] flex-shrink-0">
+        <div className="relative aspect-[16/10] flex-shrink-0 rounded-t-[28px] overflow-hidden">
           <img src={item.image} alt={item.name} className="absolute inset-0 w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20" />
           <button
@@ -147,7 +150,7 @@ export default function ItemModal({ item, onClose }) {
                       className={`rounded-full px-4 py-2 text-sm font-body transition-all border ${
                         active
                           ? "bg-charcoal text-ivory border-charcoal"
-                          : "bg-bone text-charcoal/80 border-charcoal/10 hover:border-charcoal/30"
+                          : "glass-tile text-charcoal/80 border-charcoal/10 hover:border-charcoal/30"
                       }`}
                     >
                       {o}
@@ -166,15 +169,15 @@ export default function ItemModal({ item, onClose }) {
               onChange={(e) => setInstructions(e.target.value)}
               placeholder="Allergies, prep notes, anything else..."
               data-testid="item-instructions-input"
-              className="w-full rounded-2xl border border-charcoal/10 bg-bone px-4 py-3 text-sm font-body outline-none focus:border-charcoal/40 transition-colors resize-none"
+              className="w-full rounded-2xl border border-charcoal/10 glass-tile px-4 py-3 text-sm font-body outline-none focus:border-charcoal/40 transition-colors resize-none"
             />
           </div>
         </div>
 
         {/* Footer add bar */}
-        <div className="flex-shrink-0 border-t border-charcoal/8 p-5 md:p-6 bg-ivory/95 backdrop-blur-md">
+        <div className="flex-shrink-0 border-t border-charcoal/8 p-5 md:p-6 bg-ivory/55 backdrop-blur-xl">
           <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-1 rounded-full bg-bone px-1 py-1">
+            <div className="flex items-center gap-1 rounded-full glass-tile px-1 py-1">
               <button
                 onClick={() => setQuantity(Math.max(1, quantity - 1))}
                 data-testid="item-qty-minus"
@@ -208,6 +211,6 @@ export default function ItemModal({ item, onClose }) {
           </div>
         </div>
       </motion.div>
-    </AnimatePresence>
+    </>
   );
 }
